@@ -27,7 +27,8 @@
     <div><small>Número da operação</small><b id="v"></b></div>
     <button type="button" id="b">Copiar</button>
   </div>
-  <p id="x" style="font-size:13px">Se você fechou o app, abra de novo e use "Já paguei e fechei a janela do pagamento" com o número acima.</p>
+  <p><button type="button" id="abrir" hidden>Abrir o FinançasLar</button></p>
+  <p id="x" style="font-size:13px">Se você fechou o app, abra de novo e use "Já paguei e tenho o número da operação" com o número acima.</p>
 </div>
 <script>
   var q = new URLSearchParams(location.search);
@@ -37,6 +38,9 @@
   if (id && id.length >= 6) {
     document.getElementById('n').hidden = false;
     document.getElementById('v').textContent = id;
+    var link = 'financaslar://compra?payment_id=' + id + '&status=' + encodeURIComponent(st || 'approved');
+    var ab = document.getElementById('abrir'); ab.hidden = false; ab.onclick = function () { location.href = link; };
+    if (st === 'approved' || st === 'pending' || st === 'in_process' || !st) setTimeout(function () { location.href = link; }, 600);
     document.getElementById('b').onclick = function () { navigator.clipboard.writeText(id).then(function () { document.getElementById('b').textContent = 'Copiado'; }); };
   } else document.getElementById('x').hidden = true;
   if (st === 'approved' || !st) c.className = 'c ok';
